@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d9488">
+    <title>SpendX - Live Interactive Upgraded UI Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0d0a14;
+            --color-sidebar: #0f172a;
+            --color-primary: #1e293b;
+            --color-accent: #0d9488;
+            --color-accent-hover: #0f766e;
+            --color-card-bg: rgba(30, 41, 59, 0.4);
+            --color-card-border: rgba(255, 255, 255, 0.08);
+            --color-text-main: #f8fafc;
+            --color-text-muted: #94a3b8;
+            --font-main: 'Inter', sans-serif;
+            --font-heading: 'Outfit', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--color-bg);
+            color: var(--color-text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--color-sidebar);
+            border-bottom: 1px solid var(--color-card-border);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-accent);
+        }
+
+        .logo h1 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
+
+        .logo .accent-text {
+            color: var(--color-accent);
+            text-shadow: 0 0 10px rgba(13, 148, 136, 0.4);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.04);
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid var(--color-card-border);
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-text-muted);
+            padding: 0.5rem 1rem;
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background-color: var(--color-accent);
+            color: var(--color-text-main);
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.25);
+        }
+
+        main {
+            flex: 1;
+            padding: 1.5rem;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            padding-bottom: 50px;
+        }
+
+        .glass-card {
+            background: var(--color-card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--color-card-border);
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            margin-bottom: 1.25rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input, select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--color-card-border);
+            color: var(--color-text-main);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-family: var(--font-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+            width: 100%;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--color-accent);
+        }
+
+        select option {
+            color: #1e293b;
+            background-color: #ffffff;
+        }
+
+        .btn {
+            background-color: var(--color-accent);
+            color: var(--color-text-main);
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 0.9rem;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(13, 148, 136, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--color-accent-hover);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--color-text-main);
+            border: 1px solid var(--color-card-border);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-danger {
+            background-color: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            box-shadow: none;
+        }
+
+        .btn-danger:hover {
+            background-color: rgba(239, 68, 68, 0.2);
+        }
+
+        /* Dashboard Overview Boxes */
+        .dashboard-welcome {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text-main);
+        }
+
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 1.25rem;
+        }
+
+        .overview-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--color-card-border);
+            border-radius: 12px;
+            padding: 1rem;
+        }
+
+        .overview-box span {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .overview-box h3 {
+            font-size: 1.4rem;
+            margin-top: 4px;
+            font-family: var(--font-heading);
+            font-weight: 800;
+        }
+
+        .text-success { color: #10b981; }
+        .text-danger { color: #ef4444; }
+
+        .stat-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--color-card-border);
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-box h3 {
+            font-size: 1.8rem;
+            color: var(--color-accent);
+            font-family: var(--font-heading);
+            font-weight: 800;
+        }
+
+        /* Category bars */
+        .category-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 1.25rem;
+        }
+
+        .bar-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .bar-bg {
+            background: rgba(255, 255, 255, 0.06);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .bar-fill {
+            background-color: var(--color-accent);
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+        }
+
+        /* Type Toggles */
+        .type-toggle-group {
+            display: flex;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--color-card-border);
+            border-radius: 8px;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--color-text-muted);
+            padding: 0.6rem;
+            font-family: var(--font-main);
+            font-weight: 600;
+            font-size: 0.85rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .toggle-btn.active-received {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.25);
+        }
+
+        .toggle-btn.active-spent {
+            background-color: #ef4444;
+            color: white;
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.25);
+        }
+
+        /* Recent Logs Table */
+        .logs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.5rem;
+        }
+
+        .logs-table th {
+            text-align: left;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+            padding: 0.5rem 0.25rem;
+            border-bottom: 1px solid var(--color-card-border);
+        }
+
+        .logs-table td {
+            padding: 0.75rem 0.25rem;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 0.85rem;
+        }
+
+        .logs-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .log-desc {
+            font-weight: 500;
+        }
+
+        .log-cat {
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* OCR scanning scanner effect */
+        .ocr-upload-box {
+            border: 2px dashed var(--color-card-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s;
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ocr-upload-box:hover {
+            border-color: var(--color-accent);
+            background: rgba(13, 148, 136, 0.03);
+        }
+
+        .ocr-upload-box input[type="file"] {
+            display: none;
+        }
+
+        .scanner-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-accent);
+            box-shadow: 0 0 10px var(--color-accent);
+            animation: scan 2s linear infinite;
+            display: none;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; }
+            50% { top: 100%; }
+            100% { top: 0%; }
+        }
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .friend-input-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        .tag {
+            background: rgba(13, 148, 136, 0.1);
+            color: var(--color-accent);
+            border: 1px solid rgba(13, 148, 136, 0.2);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+        }
+
+        .tag span {
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        .tag:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border-color: rgba(239, 68, 68, 0.2);
+        }
+
+        .item-row {
+            border-bottom: 1px solid var(--color-card-border);
+            padding-bottom: 1rem;
+            margin-bottom: 1rem;
+            animation: slideDown 0.2s ease-out;
+        }
+
+        .item-row-inputs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .checkbox-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 6px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--color-card-border);
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.2s;
+        }
+
+        .checkbox-item.checked {
+            background: rgba(13, 148, 136, 0.15);
+            border-color: var(--color-accent);
+        }
+
+        .checkbox-item input {
+            display: none;
+        }
+
+        .results-box {
+            background: rgba(13, 148, 136, 0.05);
+            border: 1px dashed var(--color-accent);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .result-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.4rem 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 0.95rem;
+        }
+
+        .share-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            z-index: 1000;
+        }
+
+        .share-content {
+            background: var(--color-sidebar);
+            border: 1px solid var(--color-card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            max-width: 450px;
+            width: 100%;
+        }
+
+        .share-text {
+            width: 100%;
+            height: 150px;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid var(--color-card-border);
+            color: var(--color-text-main);
+            padding: 0.75rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+            resize: none;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Login Screen CSS */
+        .login-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1.5rem;
+            background: radial-gradient(circle at center, #1e1b29 0%, #0d0a14 100%);
+        }
+
+        .login-card {
+            max-width: 400px;
+            width: 100%;
+            padding: 2rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .disclaimer-text {
+            font-size: 0.72rem;
+            color: var(--color-text-muted);
+            text-align: center;
+            margin-bottom: 1.25rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--color-card-border);
+            padding: 8px;
+            border-radius: 6px;
+            line-height: 1.3;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================
+         PAGE: CLIENT-SIDE LOGIN SCREEN
+         =================================================================== -->
+    <section id="page-login" class="login-wrapper">
+        <div class="glass-card login-card">
+            <div class="logo" style="justify-content: center; margin-bottom: 1.5rem;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 32px; height: 32px; color: var(--color-accent);">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+                <h1 style="font-size: 1.8rem;">Spend<span class="accent-text">X</span></h1>
+            </div>
+            
+            <h2 id="login-title" style="text-align: center; margin-bottom: 1rem;">Log In</h2>
+            
+            <p class="disclaimer-text">
+                ⚠️ Client-side login preview. Not secure authentication. No server backend.
+            </p>
+
+            <div id="login-error-msg" class="text-danger hidden" style="font-size: 0.85rem; margin-bottom: 1rem; text-align: center; font-weight: 600;">
+                Invalid credentials!
+            </div>
+
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="txt-login-username" placeholder="Enter username" onkeypress="if(event.key === 'Enter') handleAuthAction()">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="txt-login-password" placeholder="Enter password" onkeypress="if(event.key === 'Enter') handleAuthAction()">
+            </div>
+
+            <div class="input-group" id="stay-logged-in-wrapper" style="flex-direction: row; align-items: center; gap: 8px; margin-bottom: 1.5rem; cursor: pointer;">
+                <input type="checkbox" id="chk-stay-logged-in" style="width: auto; cursor: pointer;">
+                <label for="chk-stay-logged-in" style="cursor: pointer; text-transform: none; letter-spacing: 0;">Stay logged in</label>
+            </div>
+
+            <button class="btn" id="btn-login-action" onclick="handleAuthAction()" style="margin-bottom: 1.25rem;">Log In</button>
+
+            <div style="text-align: center; font-size: 0.85rem;">
+                <a href="#" id="auth-toggle-link" onclick="toggleAuthMode(event)" style="color: var(--color-accent); text-decoration: none; font-weight: 600;">
+                    New here? Create account
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            <h1>Spend<span class="accent-text">X</span></h1>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end;">
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="switchPage('dashboard')">Dashboard</button>
+                <button class="tab-btn" onclick="switchPage('splitter')">Quick Split</button>
+            </div>
+            <button class="tab-btn" style="background: rgba(245, 158, 11, 0.1); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.2);" onclick="resetFinancialDataOnly()">Reset Data ⚙️</button>
+            <button class="tab-btn" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);" onclick="handleLogout()">Logout ➔</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===================================================================
+             PAGE 1: DASHBOARD & PERSONAL EXPENSE LOGGER
+             =================================================================== -->
+        <section id="page-dashboard">
+            <div class="dashboard-welcome" id="welcome-text">Welcome back, Rithvik! 👋</div>
+            
+            <!-- Cash Flow Stats -->
+            <div class="overview-grid">
+                <div class="overview-box">
+                    <span>Money Received (+)</span>
+                    <h3 id="lbl-total-inflow" class="text-success">₹15,000.00</h3>
+                </div>
+                <div class="overview-box">
+                    <span>Money Spent (-)</span>
+                    <h3 id="lbl-total-outflow" class="text-danger">₹4,250.00</h3>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <div class="stat-box">
+                    <span>Net Balance</span>
+                    <h3 id="lbl-net-balance">₹10,750.00</h3>
+                </div>
+                <h2>📊 Spending Breakdown</h2>
+                <div id="category-chart-list">
+                    <!-- Dynamically populated categories -->
+                </div>
+            </div>
+
+            <!-- PERSONAL EXPENSE LOGGER -->
+            <div class="glass-card">
+                <h2>✍️ Log Personal Expense</h2>
+                <div class="input-group">
+                    <label>Transaction Type</label>
+                    <div class="type-toggle-group">
+                        <button type="button" class="toggle-btn" id="btn-toggle-received" onclick="setTxType('received')">I Received (+)</button>
+                        <button type="button" class="toggle-btn active-spent" id="btn-toggle-spent" onclick="setTxType('spent')">I Spent (-)</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Description / Place</label>
+                    <input type="text" id="txt-tx-desc" placeholder="e.g. Subway, Salary, Coffee">
+                </div>
+                <div class="input-group">
+                    <label>Amount (₹)</label>
+                    <input type="number" id="txt-tx-amount" placeholder="e.g. 250">
+                </div>
+                <div class="input-group">
+                    <label>Category</label>
+                    <select id="dd-tx-category">
+                        <!-- Loaded dynamically -->
+                    </select>
+                </div>
+                <button class="btn" onclick="logTransaction()">Add Log</button>
+            </div>
+
+            <!-- RECENT LOGS TABLE -->
+            <div class="glass-card">
+                <h2>📜 Recent Logs</h2>
+                <table class="logs-table">
+                    <thead>
+                        <tr>
+                            <th>Details</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-list-body">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="glass-card">
+                <h2>🍔 Add Custom Category</h2>
+                <div class="input-group">
+                    <label>Category Name</label>
+                    <input type="text" id="new-cat-name" placeholder="e.g. Dining Out">
+                </div>
+                <div class="input-group">
+                    <label>Category Icon (Emoji)</label>
+                    <input type="text" id="new-cat-icon" placeholder="e.g. 🍜" maxlength="2">
+                </div>
+                <button class="btn" onclick="addNewCategory()">Save Category</button>
+            </div>
+
+            <div class="glass-card">
+                <h2>⚙️ Reset App Data</h2>
+                <div class="input-group">
+                    <label>Danger Zone</label>
+                    <p style="font-size: 0.8rem; color: var(--color-text-muted); margin-bottom: 0.75rem;">
+                        This will permanently delete all transaction history, custom categories, and saved groups. Your accounts and login sessions will be kept.
+                    </p>
+                </div>
+                <button class="btn btn-danger" onclick="manualResetData()">Reset All Data</button>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+             PAGE 2: SINGLE-DEVICE QUICK SPLITTER
+             =================================================================== -->
+        <section id="page-splitter" class="hidden">
+            <!-- GROUPS MANAGEMENT CARD -->
+            <div class="glass-card">
+                <h2>👥 Groups</h2>
+                <div class="input-group">
+                    <label>Select Saved Group</label>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <select id="dd-groups" onchange="onGroupSelect()" style="flex: 1; min-width: 150px;">
+                            <option value="">-- Select a Group --</option>
+                        </select>
+                        <button class="btn btn-secondary" style="width: auto; display: flex; align-items: center; justify-content: center; gap: 4px;" onclick="showCreateGroupPanel()">
+                            <span>➕</span> New Group
+                        </button>
+                        <button class="btn btn-secondary" id="btn-edit-group" style="width: auto; display: none;" onclick="showEditGroupPanel()">
+                            ✏️ Edit
+                        </button>
+                        <button class="btn btn-danger" id="btn-delete-group" style="width: auto; display: none;" onclick="deleteCurrentGroup()">
+                            🗑️ Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GROUP CREATOR / EDITOR PANEL (Hidden by default) -->
+            <div class="glass-card hidden" id="group-manager-panel">
+                <h2 id="group-panel-title">👥 Create New Group</h2>
+                
+                <div class="input-group">
+                    <label>Group Name</label>
+                    <input type="text" id="txt-group-name" placeholder="e.g. Roommates, Trip 2026">
+                </div>
+
+                <div class="input-group">
+                    <label>Add Member to Group</label>
+                    <div class="friend-input-wrapper">
+                        <input type="text" id="txt-group-member-name" placeholder="Type member name (e.g. Amit)" onkeypress="if(event.key === 'Enter') addGroupMember()">
+                        <button class="btn" style="width: auto; padding: 0 1rem;" onclick="addGroupMember()">+</button>
+                    </div>
+                </div>
+
+                <label>Group Members</label>
+                <div class="tags-container" id="group-members-tags" style="margin-top: 6px; margin-bottom: 1.25rem;">
+                    <!-- Group members tags will draw here -->
+                </div>
+
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn" id="btn-save-group" onclick="saveGroup()">Save Group</button>
+                    <button class="btn btn-secondary" onclick="cancelGroupEdit()">Cancel</button>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2>⚡ Single-Device Bill Split</h2>
+                <div class="input-group">
+                    <label>Bill Name / Description</label>
+                    <input type="text" id="txt-bill-name" placeholder="e.g. Dinner at Cafe">
+                </div>
+                <div class="input-group">
+                    <label>Add Friend for this Bill</label>
+                    <div class="friend-input-wrapper">
+                        <input type="text" id="txt-friend-name" placeholder="Type name (e.g. Rahul)" onkeypress="if(event.key === 'Enter') addFriend()">
+                        <button class="btn" style="width: auto; padding: 0 1rem;" onclick="addFriend()">+</button>
+                    </div>
+                </div>
+                <div class="tags-container" id="friends-tags">
+                    <!-- Friends tags will draw here -->
+                </div>
+            </div>
+
+            <!-- OCR BILL RECEIPT PHOTO SCAN -->
+            <div class="glass-card">
+                <h2>📷 Upload / Scan Bill Photo</h2>
+                <div class="ocr-upload-box" onclick="triggerOcrScan()">
+                    <div class="scanner-line" id="scanner-line"></div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 48px; height: 48px; color: var(--color-accent); margin-bottom: 8px;">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                    <p id="ocr-status-text" style="font-size: 0.9rem; font-weight: 500;">Tap to Upload or Take Bill Photo</p>
+                    <span style="font-size: 0.75rem; color: var(--color-text-muted);">Simulated OCR parses items instantly!</span>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2>🍕 Itemized Bill Rows</h2>
+                <div id="items-rows-container">
+                    <!-- Dynamic item rows populated here -->
+                </div>
+                <div style="display: flex; gap: 8px;">
+                    <button class="btn btn-secondary" onclick="addItemRow()">+ Add Item Row</button>
+                </div>
+            </div>
+
+            <div class="glass-card">
+                <h2>💰 Tax & Tip Allocation</h2>
+                <div class="input-group">
+                    <label>Tax / Service Charge (%)</label>
+                    <input type="number" id="txt-tax-tip-pct" value="10" min="0" oninput="calculateLiveSplits()">
+                </div>
+                
+                <div class="results-box hidden" id="results-box">
+                    <h3 style="margin-bottom: 8px; font-size: 1.1rem; color: var(--color-accent);" id="overall-total">Overall Total: ₹0.00</h3>
+                    <div id="results-list">
+                        <!-- Splits results printed here -->
+                    </div>
+                </div>
+
+                <button class="btn mt-4" style="margin-top: 1.5rem;" onclick="showShareModal()">Generate Share Text 📱</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- SHARE DIALOG (MODAL) -->
+    <div class="share-modal hidden" id="share-modal" onclick="closeShareModal(event)">
+        <div class="share-content" onclick="event.stopPropagation()">
+            <h2>Share Split Details</h2>
+            <textarea class="share-text" id="share-textarea" readonly></textarea>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn" onclick="copyShareText()">Copy to Clipboard</button>
+                <button class="btn btn-secondary" onclick="document.getElementById('share-modal').classList.add('hidden')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const APP_DATA_VERSION = "3";
+
+        // Default Mock State
+        const defaultCategories = [];
+
+        const defaultTransactions = [];
+
+        let categories = [];
+        let transactions = [];
+
+        function loadTransactionsAndCategories() {
+            const savedTx = localStorage.getItem('spendx_transactions');
+            if (savedTx) {
+                try {
+                    transactions = JSON.parse(savedTx);
+                } catch(e) {
+                    console.error("Failed to parse transactions", e);
+                    transactions = [...defaultTransactions];
+                }
+            } else {
+                transactions = [...defaultTransactions];
+            }
+
+            const savedCats = localStorage.getItem('spendx_categories');
+            if (savedCats) {
+                try {
+                    categories = JSON.parse(savedCats);
+                } catch(e) {
+                    console.error("Failed to parse categories", e);
+                    categories = [...defaultCategories];
+                }
+            } else {
+                categories = [...defaultCategories];
+            }
+        }
+
+        function saveTransactionsToStorage() {
+            localStorage.setItem('spendx_transactions', JSON.stringify(transactions));
+        }
+
+        function saveCategoriesToStorage() {
+            localStorage.setItem('spendx_categories', JSON.stringify(categories));
+        }
+
+        let friends = ["Rahul", "Sam", "Neha"];
+        let itemRows = [];
+        let activeTxType = "spent";
+
+        // Groups state
+        let groups = [];
+        let editingGroupIndex = -1;
+        let currentGroupMembers = [];
+
+        function checkAppDataVersion() {
+            const storedVersion = localStorage.getItem('spendx_data_version');
+            if (storedVersion !== APP_DATA_VERSION) {
+                console.log("App version mismatch. Resetting money data...");
+                localStorage.removeItem('spendx_transactions');
+                localStorage.removeItem('spendx_categories');
+                localStorage.removeItem('spendx_groups');
+                localStorage.setItem('spendx_data_version', APP_DATA_VERSION);
+            }
+        }
+
+        // Boot
+        window.onload = function() {
+            checkAppDataVersion();
+
+            // Register Service Worker for PWA
+            if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.register('./service-worker.js')
+                    .then(reg => console.log('Service Worker registered:', reg.scope))
+                    .catch(err => console.error('Service Worker registration failed:', err));
+            }
+
+            loadTransactionsAndCategories();
+            initAuth();
+
+            renderCategories();
+            renderCategoryDropdown();
+            renderRecentLogs();
+            renderFriends();
+            loadGroups();
+            
+            // Standard starter items for Quick Split
+            addItemRow("Paneer Tikka", 320, ["Rahul", "Sam"]);
+            addItemRow("Virgin Mojito", 160, ["Sam", "Neha"]);
+            addItemRow("Choco Lava", 220, ["Rahul", "Sam", "Neha"]);
+            calculateLiveSplits();
+        };
+
+        // Navigation
+        function switchPage(pageId) {
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`button[onclick="switchPage('${pageId}')"]`).classList.add('active');
+            
+            if (pageId === 'dashboard') {
+                document.getElementById('page-dashboard').classList.remove('hidden');
+                document.getElementById('page-splitter').classList.add('hidden');
+            } else {
+                document.getElementById('page-dashboard').classList.add('hidden');
+                document.getElementById('page-splitter').classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // 1. DASHBOARD & CATEGORY METRICS
+        // =====================================================================
+        function renderCategories() {
+            const list = document.getElementById('category-chart-list');
+            list.innerHTML = "";
+
+            // Calculate totals
+            let totalInflow = 0;
+            let totalOutflow = 0;
+
+            transactions.forEach(t => {
+                if (t.type === "received") {
+                    totalInflow += t.amount;
+                } else {
+                    totalOutflow += t.amount;
+                }
+            });
+
+            // Recompute category spending amounts based on logs
+            categories.forEach(c => {
+                c.amount = 0;
+                transactions.forEach(t => {
+                    if (t.category === c.name && t.type === "spent") {
+                        c.amount += t.amount;
+                    }
+                });
+            });
+
+            document.getElementById('lbl-total-inflow').innerText = `₹${totalInflow.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+            document.getElementById('lbl-total-outflow').innerText = `₹${totalOutflow.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+            document.getElementById('lbl-net-balance').innerText = `₹${(totalInflow - totalOutflow).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+
+            let hasSpending = false;
+            categories.forEach(c => {
+                if (c.amount > 0) {
+                    hasSpending = true;
+                    const pct = totalOutflow > 0 ? Math.round((c.amount / totalOutflow) * 100) : 0;
+                    const bar = document.createElement('div');
+                    bar.className = 'category-bar';
+                    bar.innerHTML = `
+                        <div class="bar-info">
+                            <span>${c.icon} ${c.name} (${pct}%)</span>
+                            <span>₹${c.amount.toFixed(2)}</span>
+                        </div>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: ${pct}%"></div>
+                        </div>
+                    `;
+                    list.appendChild(bar);
+                }
+            });
+
+            if (!hasSpending) {
+                list.innerHTML = `<div style="text-align: center; color: var(--color-text-muted); font-size: 0.9rem; padding: 1.5rem 0; font-weight: 500;">No spending logged yet.</div>`;
+            }
+        }
+
+        function renderCategoryDropdown() {
+            const dd = document.getElementById('dd-tx-category');
+            dd.innerHTML = "";
+            if (categories.length === 0) {
+                const opt = document.createElement('option');
+                opt.value = "";
+                opt.disabled = true;
+                opt.selected = true;
+                opt.innerText = "-- Create a Category first --";
+                dd.appendChild(opt);
+            } else {
+                categories.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c.name;
+                    opt.innerText = `${c.icon} ${c.name}`;
+                    dd.appendChild(opt);
+                });
+            }
+        }
+
+        function renderRecentLogs() {
+            const tbody = document.getElementById('logs-list-body');
+            tbody.innerHTML = "";
+
+            // Show logs in reverse order
+            const reversed = [...transactions].reverse();
+
+            reversed.forEach(t => {
+                const row = document.createElement('tr');
+                const isReceived = t.type === "received";
+                row.innerHTML = `
+                    <td>
+                        <div class="log-desc">${t.description}</div>
+                        <div class="log-cat">${t.category}</div>
+                    </td>
+                    <td class="${isReceived ? 'text-success' : 'text-danger'}" style="font-weight: 700;">
+                        ${isReceived ? '+' : '-'}₹${t.amount.toFixed(2)}
+                    </td>
+                    <td>
+                        <button class="btn btn-danger" style="padding: 4px 8px; font-size: 0.75rem; width: auto;" onclick="deleteLog(${t.id})">Delete</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Add transaction
+        function setTxType(type) {
+            activeTxType = type;
+            document.getElementById('btn-toggle-received').className = "toggle-btn" + (type === "received" ? " active-received" : "");
+            document.getElementById('btn-toggle-spent').className = "toggle-btn" + (type === "spent" ? " active-spent" : "");
+        }
+
+        function logTransaction() {
+            const desc = document.getElementById('txt-tx-desc').value.trim();
+            const amount = parseFloat(document.getElementById('txt-tx-amount').value);
+            const category = document.getElementById('dd-tx-category').value;
+
+            if (!category) {
+                alert("Please create and select a category first.");
+                return;
+            }
+
+            if (!desc || isNaN(amount) || amount <= 0) {
+                alert("Please fill in a valid Description and Amount.");
+                return;
+            }
+
+            const newLog = {
+                id: Date.now(),
+                type: activeTxType,
+                description: desc,
+                amount: amount,
+                category: category
+            };
+
+            transactions.push(newLog);
+            saveTransactionsToStorage();
+            
+            // Clean up inputs
+            document.getElementById('txt-tx-desc').value = "";
+            document.getElementById('txt-tx-amount').value = "";
+
+            renderCategories();
+            renderRecentLogs();
+        }
+
+        function deleteLog(id) {
+            transactions = transactions.filter(t => t.id !== id);
+            saveTransactionsToStorage();
+            renderCategories();
+            renderRecentLogs();
+        }
+
+        function addNewCategory() {
+            const name = document.getElementById('new-cat-name').value.trim();
+            const icon = document.getElementById('new-cat-icon').value.trim() || "❓";
+            if (!name) return;
+            categories.push({ name, icon, amount: 0 });
+            saveCategoriesToStorage();
+            document.getElementById('new-cat-name').value = "";
+            document.getElementById('new-cat-icon').value = "";
+            renderCategories();
+            renderCategoryDropdown();
+        }
+
+        // =====================================================================
+        // 2. QUICK SPLITTER & SIMULATED PHOTO OCR SCAN
+        // =====================================================================
+        function triggerOcrScan() {
+            const scanner = document.getElementById('scanner-line');
+            const status = document.getElementById('ocr-status-text');
+            
+            scanner.style.display = "block";
+            status.innerText = "Scanning and parsing receipt... 📸";
+            
+            // Simulate scanning delays
+            setTimeout(() => {
+                // Clear old rows
+                const container = document.getElementById('items-rows-container');
+                container.innerHTML = "";
+                itemRows = [];
+
+                // Parse standard bill items
+                addItemRow("Farmhouse Pizza Large", 540, ["Rahul", "Sam"]);
+                addItemRow("Cheesy Garlic Bread", 190, ["Sam", "Neha"]);
+                addItemRow("Virgin Mint Mojito", 160, ["Sam", "Neha"]);
+                addItemRow("Tiramisu Dessert", 280, ["Rahul", "Sam", "Neha"]);
+                
+                // Add tax and tip default
+                document.getElementById('txt-tax-tip-pct').value = 12.5; // Service charge + GST
+                document.getElementById('txt-bill-name').value = "Bill from Olive Garden";
+                
+                scanner.style.display = "none";
+                status.innerText = "Scan Completed! 4 Items parsed. 🎉";
+                
+                calculateLiveSplits();
+                
+                setTimeout(() => {
+                    status.innerText = "Tap to Upload or Take Bill Photo";
+                }, 4000);
+
+            }, 2000);
+        }
+
+        function addFriend() {
+            const name = document.getElementById('txt-friend-name').value.trim();
+            if (!name) return;
+            if (friends.includes(name)) return;
+            friends.push(name);
+            document.getElementById('txt-friend-name').value = "";
+            renderFriends();
+            updateItemCheckboxes();
+            calculateLiveSplits();
+        }
+
+        function removeFriend(name) {
+            friends = friends.filter(f => f !== name);
+            renderFriends();
+            itemRows.forEach(row => {
+                row.assigned = row.assigned.filter(f => f !== name);
+            });
+            updateItemCheckboxes();
+            calculateLiveSplits();
+        }
+
+        function renderFriends() {
+            const container = document.getElementById('friends-tags');
+            container.innerHTML = "";
+            friends.forEach(f => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.innerHTML = `${f} <span>✕</span>`;
+                tag.onclick = () => removeFriend(f);
+                container.appendChild(tag);
+            });
+        }
+
+        function addItemRow(initialName = "", initialPrice = "", initialAssigned = []) {
+            const container = document.getElementById('items-rows-container');
+            const rowId = "row_" + Math.random().toString(36).substr(2, 9);
+            
+            const rowDiv = document.createElement('div');
+            rowDiv.className = 'item-row';
+            rowDiv.id = rowId;
+
+            rowDiv.innerHTML = `
+                <div class="item-row-inputs">
+                    <input type="text" class="item-name" placeholder="Item Name" value="${initialName}" style="flex: 2;">
+                    <input type="number" class="item-price" placeholder="Price" value="${initialPrice}" style="flex: 1;" oninput="calculateLiveSplits()">
+                    <button class="btn btn-secondary" style="width: auto; padding: 0 0.75rem;" onclick="deleteItemRow('${rowId}')">✕</button>
+                </div>
+                <div class="checkbox-grid" id="checks_${rowId}"></div>
+            `;
+            
+            container.appendChild(rowDiv);
+
+            const rowObj = {
+                id: rowId,
+                element: rowDiv,
+                assigned: initialAssigned
+            };
+            itemRows.push(rowObj);
+            
+            drawCheckboxes(rowObj);
+        }
+
+        function deleteItemRow(rowId) {
+            itemRows = itemRows.filter(r => r.id !== rowId);
+            const el = document.getElementById(rowId);
+            if (el) el.remove();
+            calculateLiveSplits();
+        }
+
+        function drawCheckboxes(row) {
+            const grid = document.getElementById(`checks_${row.id}`);
+            grid.innerHTML = "";
+            
+            friends.forEach(f => {
+                const isChecked = row.assigned.includes(f);
+                const item = document.createElement('div');
+                item.className = `checkbox-item ${isChecked ? 'checked' : ''}`;
+                item.innerHTML = `<input type="checkbox" ${isChecked ? 'checked' : ''}> ${f}`;
+                item.onclick = () => {
+                    const input = item.querySelector('input');
+                    input.checked = !input.checked;
+                    if (input.checked) {
+                        row.assigned.push(f);
+                        item.classList.add('checked');
+                    } else {
+                        row.assigned = row.assigned.filter(name => name !== f);
+                        item.classList.remove('checked');
+                    }
+                    calculateLiveSplits();
+                };
+                grid.appendChild(item);
+            });
+        }
+
+        function updateItemCheckboxes() {
+            itemRows.forEach(row => {
+                drawCheckboxes(row);
+            });
+        }
+
+        function calculateLiveSplits() {
+            if (friends.length === 0) {
+                document.getElementById('results-box').classList.add('hidden');
+                return;
+            }
+
+            const subtotals = {};
+            friends.forEach(f => subtotals[f] = 0);
+
+            let hasPrices = false;
+
+            itemRows.forEach(row => {
+                const priceInput = row.element.querySelector('.item-price');
+                const price = parseFloat(priceInput.value);
+                if (isNaN(price)) return;
+                hasPrices = true;
+
+                const n = row.assigned.length;
+                if (n > 0) {
+                    const share = price / n;
+                    row.assigned.forEach(name => {
+                        if (subtotals[name] !== undefined) {
+                            subtotals[name] += share;
+                        }
+                    });
+                }
+            });
+
+            if (!hasPrices) {
+                document.getElementById('results-box').classList.add('hidden');
+                return;
+            }
+
+            const taxPct = parseFloat(document.getElementById('txt-tax-tip-pct').value) || 0;
+            const multiplier = 1.0 + (taxPct / 100);
+
+            const resultsList = document.getElementById('results-list');
+            resultsList.innerHTML = "";
+            let grandTotal = 0;
+
+            friends.forEach(f => {
+                const sub = subtotals[f];
+                const total = sub * multiplier;
+                grandTotal += total;
+
+                const line = document.createElement('div');
+                line.className = 'result-line';
+                line.innerHTML = `
+                    <span>${f}</span>
+                    <strong>₹${total.toFixed(2)}</strong>
+                `;
+                resultsList.appendChild(line);
+            });
+
+            document.getElementById('overall-total').innerText = `Overall Total: ₹${grandTotal.toFixed(2)}`;
+            document.getElementById('results-box').classList.remove('hidden');
+        }
+
+        // 3. Share Modal Logic
+        function showShareModal() {
+            const billName = document.getElementById('txt-bill-name').value.trim() || "Dinner Split";
+            const taxPct = parseFloat(document.getElementById('txt-tax-tip-pct').value) || 0;
+            const multiplier = 1.0 + (taxPct / 100);
+
+            const subtotals = {};
+            friends.forEach(f => subtotals[f] = 0);
+
+            itemRows.forEach(row => {
+                const priceInput = row.element.querySelector('.item-price');
+                const price = parseFloat(priceInput.value);
+                if (!isNaN(price) && row.assigned.length > 0) {
+                    const share = price / row.assigned.length;
+                    row.assigned.forEach(name => {
+                        subtotals[name] += share;
+                    });
+                }
+            });
+
+            const lines = [`📊 *SpendX Split: ${billName}*`];
+            let grandTotal = 0;
+
+            friends.forEach(f => {
+                const total = subtotals[f] * multiplier;
+                grandTotal += total;
+                lines.push(`- ${f}: ₹${total.toFixed(2)}`);
+            });
+
+            lines.push(`💰 *Grand Total:* ₹${grandTotal.toFixed(2)}`);
+            lines.push(`\n*Calculated instantly on SpendX* 🚀`);
+
+            const shareText = lines.join('\n');
+            document.getElementById('share-textarea').value = shareText;
+            document.getElementById('share-modal').classList.remove('hidden');
+        }
+
+        function closeShareModal(event) {
+            document.getElementById('share-modal').classList.add('hidden');
+        }
+
+        function copyShareText() {
+            const textarea = document.getElementById('share-textarea');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textarea.value)
+                    .then(() => {
+                        alert("Summary copied to clipboard! You can paste it directly on WhatsApp.");
+                    })
+                    .catch(err => {
+                        console.error("Clipboard API failed, falling back...", err);
+                        fallbackCopyText(textarea);
+                    });
+            } else {
+                fallbackCopyText(textarea);
+            }
+        }
+
+        function fallbackCopyText(textarea) {
+            textarea.select();
+            document.execCommand('copy');
+            alert("Summary copied to clipboard! You can paste it directly on WhatsApp.");
+        }
+
+        // =====================================================================
+        // 4. GROUPS MANAGEMENT LOGIC
+        // =====================================================================
+        function loadGroups() {
+            const saved = localStorage.getItem('spendx_groups');
+            if (saved) {
+                try {
+                    groups = JSON.parse(saved);
+                } catch(e) {
+                    console.error("Failed to parse groups from localStorage", e);
+                    groups = [];
+                }
+            } else {
+                groups = [];
+            }
+            renderGroupsDropdown();
+        }
+
+        function saveGroupsToStorage() {
+            localStorage.setItem('spendx_groups', JSON.stringify(groups));
+            renderGroupsDropdown();
+        }
+
+        function renderGroupsDropdown() {
+            const dd = document.getElementById('dd-groups');
+            dd.innerHTML = `<option value="">-- Select a Group --</option>`;
+            
+            groups.forEach((g, idx) => {
+                const opt = document.createElement('option');
+                opt.value = idx;
+                opt.innerText = g.name;
+                dd.appendChild(opt);
+            });
+
+            updateGroupActionButtons();
+        }
+
+        function updateGroupActionButtons() {
+            const dd = document.getElementById('dd-groups');
+            const selectedVal = dd.value;
+            const editBtn = document.getElementById('btn-edit-group');
+            const deleteBtn = document.getElementById('btn-delete-group');
+
+            if (selectedVal !== "" && selectedVal !== null && selectedVal !== undefined) {
+                editBtn.style.display = "inline-block";
+                deleteBtn.style.display = "inline-block";
+            } else {
+                editBtn.style.display = "none";
+                deleteBtn.style.display = "none";
+            }
+        }
+
+        function onGroupSelect() {
+            updateGroupActionButtons();
+            
+            const dd = document.getElementById('dd-groups');
+            const idx = dd.value;
+            if (idx !== "") {
+                const selectedGroup = groups[parseInt(idx)];
+                if (selectedGroup) {
+                    // Populate friends
+                    friends = [...selectedGroup.members];
+                    
+                    // Filter existing item row assignments to only include active friends
+                    itemRows.forEach(row => {
+                        row.assigned = row.assigned.filter(f => friends.includes(f));
+                    });
+
+                    renderFriends();
+                    updateItemCheckboxes();
+                    calculateLiveSplits();
+                }
+            }
+        }
+
+        function showCreateGroupPanel() {
+            editingGroupIndex = -1;
+            currentGroupMembers = [];
+            
+            document.getElementById('group-panel-title').innerText = "👥 Create New Group";
+            document.getElementById('txt-group-name').value = "";
+            document.getElementById('txt-group-member-name').value = "";
+            
+            renderGroupMembers();
+            document.getElementById('group-manager-panel').classList.remove('hidden');
+        }
+
+        function showEditGroupPanel() {
+            const dd = document.getElementById('dd-groups');
+            const idx = parseInt(dd.value);
+            if (isNaN(idx) || !groups[idx]) return;
+
+            editingGroupIndex = idx;
+            const group = groups[idx];
+            document.getElementById('group-panel-title').innerText = "✏️ Edit Group";
+            document.getElementById('txt-group-name').value = group.name;
+            document.getElementById('txt-group-member-name').value = "";
+            currentGroupMembers = [...group.members];
+
+            renderGroupMembers();
+            document.getElementById('group-manager-panel').classList.remove('hidden');
+        }
+
+        function cancelGroupEdit() {
+            document.getElementById('group-manager-panel').classList.add('hidden');
+            editingGroupIndex = -1;
+            currentGroupMembers = [];
+        }
+
+        function addGroupMember() {
+            const input = document.getElementById('txt-group-member-name');
+            const name = input.value.trim();
+            if (!name) return;
+            if (currentGroupMembers.includes(name)) {
+                alert("Member already added to this group.");
+                return;
+            }
+            currentGroupMembers.push(name);
+            input.value = "";
+            renderGroupMembers();
+        }
+
+        function removeGroupMember(name) {
+            currentGroupMembers = currentGroupMembers.filter(m => m !== name);
+            renderGroupMembers();
+        }
+
+        function renderGroupMembers() {
+            const container = document.getElementById('group-members-tags');
+            container.innerHTML = "";
+            currentGroupMembers.forEach(m => {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.innerHTML = `${m} <span>✕</span>`;
+                tag.onclick = () => removeGroupMember(m);
+                container.appendChild(tag);
+            });
+        }
+
+        function saveGroup() {
+            const nameInput = document.getElementById('txt-group-name');
+            const name = nameInput.value.trim();
+            if (!name) {
+                alert("Please enter a group name.");
+                return;
+            }
+            if (currentGroupMembers.length === 0) {
+                alert("Please add at least one member to the group.");
+                return;
+            }
+
+            if (editingGroupIndex === -1) {
+                if (groups.some(g => g.name.toLowerCase() === name.toLowerCase())) {
+                    alert("A group with this name already exists.");
+                    return;
+                }
+                groups.push({
+                    name: name,
+                    members: [...currentGroupMembers]
+                });
+            } else {
+                if (groups.some((g, idx) => idx !== editingGroupIndex && g.name.toLowerCase() === name.toLowerCase())) {
+                    alert("A group with this name already exists.");
+                    return;
+                }
+                groups[editingGroupIndex] = {
+                    name: name,
+                    members: [...currentGroupMembers]
+                };
+            }
+
+            saveGroupsToStorage();
+            
+            const dd = document.getElementById('dd-groups');
+            if (editingGroupIndex === -1) {
+                dd.value = groups.length - 1;
+            } else {
+                dd.value = editingGroupIndex;
+            }
+            onGroupSelect();
+            
+            cancelGroupEdit();
+        }
+
+        function deleteCurrentGroup() {
+            const dd = document.getElementById('dd-groups');
+            const idx = parseInt(dd.value);
+            if (isNaN(idx) || !groups[idx]) return;
+
+            if (confirm(`Are you sure you want to delete the group "${groups[idx].name}"?`)) {
+                groups.splice(idx, 1);
+                saveGroupsToStorage();
+                dd.value = "";
+                onGroupSelect();
+            }
+        }
+
+        // =====================================================================
+        // 5. CLIENT-SIDE AUTHENTICATION LOGIC (LOCAL ONLY)
+        // =====================================================================
+        // NOTE: This is a basic client-side login implementation for personal/
+        // organizational use only. It is not secure authentication since there is
+        // no backend server involved.
+        
+        let currentUser = null;
+        let authMode = "login";
+
+        function initAuth() {
+            // Check if there is an active session
+            let user = localStorage.getItem('spendx_session_user');
+            if (!user) {
+                user = sessionStorage.getItem('spendx_session_user');
+            }
+
+            if (user) {
+                currentUser = user;
+                showMainApp();
+            } else {
+                showLoginScreen();
+            }
+        }
+
+        function showMainApp() {
+            document.getElementById('page-login').classList.add('hidden');
+            document.querySelector('header').classList.remove('hidden');
+            document.querySelector('main').classList.remove('hidden');
+            
+            // Set welcome message in dashboard
+            const welcomeText = document.getElementById('welcome-text');
+            if (welcomeText) {
+                welcomeText.innerText = `Welcome back, ${currentUser}! 👋`;
+            }
+        }
+
+        function showLoginScreen() {
+            document.getElementById('page-login').classList.remove('hidden');
+            document.querySelector('header').classList.add('hidden');
+            document.querySelector('main').classList.add('hidden');
+            
+            // Clear inputs
+            document.getElementById('txt-login-username').value = "";
+            document.getElementById('txt-login-password').value = "";
+            document.getElementById('login-error-msg').classList.add('hidden');
+        }
+
+        function toggleAuthMode(event) {
+            if (event) event.preventDefault();
+            
+            const title = document.getElementById('login-title');
+            const submitBtn = document.getElementById('btn-login-action');
+            const toggleLink = document.getElementById('auth-toggle-link');
+            const stayLoggedInWrapper = document.getElementById('stay-logged-in-wrapper');
+            const errorMsg = document.getElementById('login-error-msg');
+
+            errorMsg.classList.add('hidden');
+
+            if (authMode === "login") {
+                authMode = "signup";
+                title.innerText = "Create Account";
+                submitBtn.innerText = "Create Account";
+                toggleLink.innerText = "Already have an account? Log In";
+                stayLoggedInWrapper.classList.add('hidden');
+            } else {
+                authMode = "login";
+                title.innerText = "Log In";
+                submitBtn.innerText = "Log In";
+                toggleLink.innerText = "New here? Create account";
+                stayLoggedInWrapper.classList.remove('hidden');
+            }
+        }
+
+        function handleAuthAction() {
+            const usernameInput = document.getElementById('txt-login-username');
+            const passwordInput = document.getElementById('txt-login-password');
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+            const errorMsg = document.getElementById('login-error-msg');
+
+            if (!username || !password) {
+                errorMsg.innerText = "Please fill in all fields.";
+                errorMsg.classList.remove('hidden');
+                return;
+            }
+
+            let users = {};
+            const savedUsers = localStorage.getItem('spendx_users');
+            if (savedUsers) {
+                try {
+                    users = JSON.parse(savedUsers);
+                } catch(e) {
+                    console.error("Error parsing users", e);
+                    users = {};
+                }
+            }
+
+            if (authMode === "signup") {
+                const lowerUsername = username.toLowerCase();
+                const exists = Object.keys(users).some(u => u.toLowerCase() === lowerUsername);
+                if (exists) {
+                    errorMsg.innerText = "Username already exists!";
+                    errorMsg.classList.remove('hidden');
+                    return;
+                }
+
+                users[username] = password;
+                localStorage.setItem('spendx_users', JSON.stringify(users));
+                
+                alert("Account created successfully! Please log in.");
+                toggleAuthMode();
+            } else {
+                const matchedUser = Object.keys(users).find(u => u.toLowerCase() === username.toLowerCase());
+                if (matchedUser && users[matchedUser] === password) {
+                    currentUser = matchedUser;
+                    
+                    const stayLoggedIn = document.getElementById('chk-stay-logged-in').checked;
+                    if (stayLoggedIn) {
+                        localStorage.setItem('spendx_session_user', currentUser);
+                    } else {
+                        sessionStorage.setItem('spendx_session_user', currentUser);
+                    }
+
+                    showMainApp();
+                } else {
+                    errorMsg.innerText = "Invalid username or password!";
+                    errorMsg.classList.remove('hidden');
+                }
+            }
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            localStorage.removeItem('spendx_session_user');
+            sessionStorage.removeItem('spendx_session_user');
+            showLoginScreen();
+        }
+
+        function manualResetData() {
+            if (confirm("Are you sure you want to reset all transaction history, custom categories, and saved groups? Your user accounts and login sessions will be kept.")) {
+                localStorage.removeItem('spendx_transactions');
+                localStorage.removeItem('spendx_categories');
+                localStorage.removeItem('spendx_groups');
+                localStorage.setItem('spendx_data_version', APP_DATA_VERSION);
+                alert("App transaction history, categories, and groups have been reset.");
+                location.reload();
+            }
+        }
+
+        function resetFinancialDataOnly() {
+            if (confirm("Are you sure you want to reset all data? This cannot be undone.")) {
+                transactions = [];
+                categories = defaultCategories.map(c => ({ ...c, amount: 0 }));
+                saveTransactionsToStorage();
+                saveCategoriesToStorage();
+                
+                // Immediately refresh UI without reloading
+                renderCategories();
+                renderRecentLogs();
+                alert("Financial data has been reset.");
+            }
+        }
+    </script>
+</body>
+</html>
